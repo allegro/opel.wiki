@@ -5,6 +5,7 @@
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
 	- [Register functions in engine](#register-functions-in-engine)
+	- [Register values in engine](#register-values-in-engine)
 
 ## A Brief Example
 
@@ -67,3 +68,18 @@ engine.eval(expression)
 	.whenComplete((result, error) -> System.out.println(result));
 ```
 
+### Register values in engine
+
+In the same way as the functions you can register values using `OpelEngineBuilder`. You can add the completed values as well as `CompletableFuture`:
+
+```java
+OpelEngine engine = OpelEngineBuilder.create()
+	.withVariable("a", CompletableFuture.completedValue(2))
+	.withCompletedVariable("b", 5)
+	.build();
+
+String expression = "a*a + b";
+
+engine.eval(expression)
+	.whenComplete((result, error) -> System.out.println(result));
+```
