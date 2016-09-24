@@ -6,6 +6,7 @@
 	- [Building custom function](#building-custom-function)
 	- [Register functions in engine](#register-functions-in-engine)
 	- [Register values in engine](#register-values-in-engine)
+	- [Using eval context](#using-eval-context)
 
 ## A Brief Example
 
@@ -82,4 +83,39 @@ String expression = "a*a + b";
 
 engine.eval(expression)
 	.whenComplete((result, error) -> System.out.println(result));
+```
+
+### Using eval context
+
+In many sytuation functions results or values depend on some context. For example in wab application custom function returns information about signed in user depends on HTTP request. In `opel` the solution for that issue is `EvalContext` interface. You can provide your functions and values implementing your own `EvalContext` or you can build it using `EvalContextBuilder` - it is similar to register function and values in engine:
+
+```java
+OpelEngine engine = OpelENgineBuilder.build();
+
+EvalContext context = EvalContextBuilder.create()
+	.withCompletedVariable('userName', 'Signed in uest name')
+    .withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
+    .build();
+    
+String expression = "'Hello' + userName";
+
+engine.eval(expression, context)
+    .whenComplete((result, error) -> System.out.println(result));
+```
+
+If function or value is provided by both `EvalContext` and is registered in `Engine`, value from context override engine value - context has higher priority:
+
+```java
+OpelEngine engine = OpelENgineBuilder
+	.withCompletedVariable('userName', 'anonymous')
+	.build();
+
+EvalContext context = EvalContextBuilder.create()
+	.withCompletedVariable('userName', 'Elvis Presley') //this value override value from engine
+    .build();
+    
+String expression = "'Hello' + userName";
+
+engine.eval(expression, context)
+    .whenComplete((result, error) -> System.out.println(result)); // print 'Hello Elvis Presley'
 ```
