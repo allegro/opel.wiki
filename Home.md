@@ -35,8 +35,7 @@ To taste the real power of `opel` asynchrony, you have to add a source of time-c
 
 ### Building custom function
 
-To create a function `OpelAsyncFunction<T>` interface has to be implemented. It is an implementation of the well known
-adapter design pattern.
+To create custom function, `OpelAsyncFunction<T>` interface has to be implemented. It is an implementation of the well known adapter design pattern.
 
 ```java
 public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal> {
@@ -52,7 +51,7 @@ public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal>
 
 ### Register functions in engine
 
-When you build 'OpelEngine' by `OpelEngineBuilder` you can simply add functions to it (how implement own function is present in [Building custom function](#building-custom-function) section):
+When you build `OpelEngine` by `OpelEngineBuilder` you can simply add functions to it (how to implement own function is present in [Building custom function](#building-custom-function) section):
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
