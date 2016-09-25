@@ -202,5 +202,7 @@ When we merge all those rules we can prepare `+` operator calculation flow:
 15. else if left can be converted to `String` and right can be converted to `String` then return concatenation of converted left and converted right (rule 3rd and 4th)
 16. else failed
 
+Let's back to `2 + '2'` example when both conversions from `String` to `BigDecimal` and from `BigDecimal` to `String` are registered. The result is `4` because left argument type is a `BigDecimal`. Let's switch arguments and analyze expression `'2' + 2`. The result of this one is `'22'` becouse left argument is `String` type.
+
 It shows that abuse of implicit could lead to a situation in which understanding of simple expression `a + b` will require a certificate. Use implicit conversion carefully and only if its behavior is intuitive.
 
