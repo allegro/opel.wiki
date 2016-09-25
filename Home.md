@@ -1,4 +1,4 @@
-# epel expression language documentation
+# Opel expression language documentation
 
 ## Contents
 - [A Brief Example](#a-brief-example)
