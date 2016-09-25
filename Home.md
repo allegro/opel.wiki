@@ -7,6 +7,9 @@
 	- [Register functions in engine](#register-functions-in-engine)
 	- [Register values in engine](#register-values-in-engine)
 	- [Using eval context](#using-eval-context)
+- [Implicit type conversion](#implicit-type-conversion)
+	- [Introduction](#introduction)
+	- [Built in conversions](#built-in-conversions)
 
 ## A Brief Example
 
@@ -97,7 +100,7 @@ EvalContext context = EvalContextBuilder.create()
     .withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
     .build();
     
-String expression = "'Hello' + userName";
+String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
     .whenComplete((result, error) -> System.out.println(result));
@@ -114,8 +117,54 @@ EvalContext context = EvalContextBuilder.create()
 	.withCompletedVariable('userName', 'Elvis Presley') //this value override value from engine
     .build();
     
-String expression = "'Hello' + userName";
+String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
     .whenComplete((result, error) -> System.out.println(result)); // print 'Hello Elvis Presley'
 ```
+
+## Implicit type conversion
+
+### Introduction
+
+`opel` base on [java](https://www.java.com) and is statically typed language. This fact can complicate writing simple expression like:
+
+```
+2 + '2'
+```
+
+or a little more complicated
+
+```
+'number of items: ' + items.size()
+```
+
+where items is custom value with method `size()` returns numeric type. With the default engine configuration these expression failed.
+
+To fix it you can register custom function and call it explicitly in expression:
+
+```
+'number of items: ' + intToStr(items.size())
+```
+
+but it introduces too much noise.
+
+To solve this problem `opel` is equipped with a mechanism of implicit type conversion. You can add your conversion using `OpelEngineBuilder`. For example to create conversion from `BigDecimal` to `String` just write:
+
+```java
+OpelEngine engine = OpelENgineBuilder
+	.withImplicitConversion(BigDecimal.class, String.class, num -> num.toPlainString())
+	.build();
+```
+
+Then you can add numbers and strings:
+
+```java
+String expression = "2 + '2'";
+engine.eval(expression)
+    .whenComplete((result, error) -> System.out.println(result)); // print "22"
+```
+
+### Built in conversions
+
+`olep` primary number type is [BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) and any number literals are converted to `BigDecimal`. To achieve it `opel` registered converters to and from `BigDecimal` for types: `Long`, `Integer`, `Short`, `Byte`, `Double`, `Float`. That converters have global scope and they are used wherever BigDecimal conversion is required (e.g. when method argument is `int` type but `BigDecimal` was given).
