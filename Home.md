@@ -14,7 +14,7 @@
 
 ## A Brief Example
 
-When evaluating simple expressions, opel use only `OpelEngine` class and `eval` method. Remember that `opel` always return [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html).
+When evaluating simple expressions opel uses only `OpelEngine` class and `eval` method. Remember that `opel` always return [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html).
 
 ```java
 String expression = "2 * 3 + 4";
@@ -36,12 +36,12 @@ As you see, `opel` efficiently hides boilerplate of the CompletableFuture API.
 
 ## Custom functions and values
 
-Simle expressions like `2+2*2` are executed in the same thread in which the method `eval` was called.
-To taste the real power of `opel` asynchrony, you have to add a source of time-consuming operations.
+Simple expressions like `2+2*2` are executed in the same thread in which `eval` was called.
+To feel the real power of `opel` asynchrony you have to add a source of time-consuming operations.
 
 ### Building custom function
 
-To create custom function, `OpelAsyncFunction<T>` interface has to be implemented. It is an implementation of the well known adapter design pattern.
+To create custom function `OpelAsyncFunction` interface has to be implemented it's a well known *adapter design pattern*.
 
 ```java
 public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal> {
@@ -57,7 +57,7 @@ public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal>
 
 ### Register functions in engine
 
-When you build `OpelEngine` by `OpelEngineBuilder` you can simply add functions to it (how to implement own function is present in [Building custom function](#building-custom-function) section):
+When you build `OpelEngine` by `OpelEngineBuilder` you can simply add functions to it (how to implement your own functions is explained in [Building custom function](#building-custom-function) section):
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
@@ -65,7 +65,7 @@ OpelEngine engine = OpelEngineBuilder.create()
 	.build()
 ```
 
-Then myFunctionName is avalable in engine and can be call:
+Then myFunctionName is available in engine and can be call:
 
 ```java
 String expression = "myFunctionName('arg1', 'arg2') * 100";
@@ -75,7 +75,7 @@ engine.eval(expression)
 
 ### Register values in engine
 
-In the same way as the functions you can register values using `OpelEngineBuilder`. You can add the completed values as well as `CompletableFuture`:
+In the same way as functions you can register values using `OpelEngineBuilder`. You can add the completed values as well as `CompletableFuture`:
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
@@ -91,7 +91,7 @@ engine.eval(expression)
 
 ### Using eval context
 
-In many sytuation functions results or values depend on some context. For example in wab application custom function returns information about signed in user depends on HTTP request. In `opel` the solution for that issue is `EvalContext` interface. You can provide your functions and values implementing your own `EvalContext` or you can build it using `EvalContextBuilder` - it is similar to register function and values in engine:
+In many situations functions results or values depend on some context. For example in a wab application custom function returns information about signed in user depending on HTTP request. In `opel` the solution for that issue is `EvalContext` interface. You can provide your functions and values implementing your own `EvalContext` or you can build it using `EvalContextBuilder` - it is similar to register function and values in engine:
 
 ```java
 OpelEngine engine = OpelENgineBuilder.build();
@@ -100,7 +100,7 @@ EvalContext context = EvalContextBuilder.create()
 	.withCompletedVariable('userName', 'Signed in uest name')
     .withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
     .build();
-    
+
 String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
@@ -117,7 +117,7 @@ OpelEngine engine = OpelENgineBuilder
 EvalContext context = EvalContextBuilder.create()
 	.withCompletedVariable('userName', 'Elvis Presley') //this value override value from engine
     .build();
-    
+
 String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
@@ -207,4 +207,3 @@ When we merge all those rules we can prepare `+` operator calculation flow:
 Let's back to `2 + '2'` example when both conversions from `String` to `BigDecimal` and from `BigDecimal` to `String` are registered. The result is `4` because left argument type is a `BigDecimal`. Let's switch arguments and analyze expression `'2' + 2`. The result of this one is `'22'` becouse left argument is `String` type.
 
 It shows that abuse of implicit could lead to a situation in which understanding of simple expression `a + b` will require a certificate. Use implicit conversion carefully and only if its behavior is intuitive.
-
