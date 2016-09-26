@@ -166,6 +166,8 @@ engine.eval(expression)
     .whenComplete((result, error) -> System.out.println(result)); // print "22"
 ```
 
+Implicit conversions in `opel` are not syllogism, if conversion from `A` to `B` exist and from `B` to `C`, this does not mean that conversion from `A` to `C` exist.
+
 ### Built in conversions
 
 `olep` primary number type is [BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) and any number literals are converted to `BigDecimal`. To achieve it `opel` registered converters to and from `BigDecimal` for types: `Long`, `Integer`, `Short`, `Byte`, `Double`, `Float`. That converters have global scope and they are used wherever BigDecimal conversion is required (e.g. when method argument is `int` type but `BigDecimal` was given).
