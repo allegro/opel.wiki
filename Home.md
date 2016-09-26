@@ -41,7 +41,7 @@ To feel the real power of `opel` asynchrony you have to add a source of time-con
 
 ### Building custom function
 
-To create custom function `OpelAsyncFunction` interface has to be implemented it's a well known *adapter design pattern*.
+To create custom function `OpelAsyncFunction` interface has to be implemented. It's a well known *adapter design pattern*.
 
 ```java
 public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal> {
@@ -170,7 +170,7 @@ Implicit conversions in `opel` are not syllogism, if conversion from `A` to `B` 
 
 ### Built in conversions
 
-`olep` primary number type is [BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) and any number literals are converted to `BigDecimal`. To achieve it `opel` registered converters to and from `BigDecimal` for types: `Long`, `Integer`, `Short`, `Byte`, `Double`, `Float`. That converters have global scope and they are used wherever BigDecimal conversion is required (e.g. when method argument is `int` type but `BigDecimal` was given).
+`opel` primary number type is [BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) and any number literals are converted to `BigDecimal`. To achieve it `opel` registered converters to and from `BigDecimal` for types: `Long`, `Integer`, `Short`, `Byte`, `Double`, `Float`. That converters have global scope and they are used wherever BigDecimal conversion is required (e.g. when method argument is `int` type but `BigDecimal` was given).
 
 ### Dark side of implicitly
 
@@ -188,12 +188,12 @@ As if that were not enough, everything is further complicated by null values. In
 When we merge all those rules we can prepare `+` operator calculation flow:
 
 1. if both arguments are null then return `0` (rule 4th and 5th)
-2. else if right is null and letf is `BigDecimal` or `String` then return letf (rule 1st and 5th and 6th)
-3. else if right is null and letf can be converted to `BigDecimal` then return converted letf (rule 3rd and 4th and 5th)
-4. else if right is null and letf can be converted to `String` then return converted letf (rule 3rd and 4th and 6th)
-5. else if letf is null and right is `BigDecimal` or `String` then return right (rule 2nd and 5th and 6th)
-6. else if letf is null and right can be converted to `BigDecimal` then return converted right (rule 3rd and 4th and 5th)
-7. else if letf is null and right can be converted to `String` then return converted right (rule 3rd and 4th and 6th)
+2. else if right is null and left is `BigDecimal` or `String` then return left (rule 1st and 5th and 6th)
+3. else if right is null and left can be converted to `BigDecimal` then return converted left (rule 3rd and 4th and 5th)
+4. else if right is null and left can be converted to `String` then return converted left (rule 3rd and 4th and 6th)
+5. else if left is null and right is `BigDecimal` or `String` then return right (rule 2nd and 5th and 6th)
+6. else if left is null and right can be converted to `BigDecimal` then return converted right (rule 3rd and 4th and 5th)
+7. else if left is null and right can be converted to `String` then return converted right (rule 3rd and 4th and 6th)
 8. else if left and right is `BigDecimal` then return sum of left and right (rule 4th)
 9. else if left and right is `String` then return concatenation of left and right (rule 4th)
 10. else if left is `BigDecimal` and right can be converted to `BigDecimal` then return sum of left and converted right (rule 1st and 4th)
