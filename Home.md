@@ -14,7 +14,7 @@
 
 ## A Brief Example
 
-When evaluating simple expressions opel uses only `OpelEngine` class and `eval` method. Remember that `opel` always return [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html).
+When evaluating simple expressions, opel uses only `OpelEngine` class and `eval` method. Remember that `opel` always return [CompletableFuture](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html).
 
 ```java
 String expression = "2 * 3 + 4";
@@ -79,8 +79,8 @@ In the same way as functions you can register values using `OpelEngineBuilder`. 
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
-	.withVariable("a", CompletableFuture.completedValue(2))
-	.withCompletedVariable("b", 5)
+	.withValue("a", CompletableFuture.completedValue(2))
+	.withCompletedValue("b", 5)
 	.build();
 
 String expression = "a*a + b";
@@ -97,7 +97,7 @@ In many situations functions results or values depend on some context. For examp
 OpelEngine engine = OpelENgineBuilder.build();
 
 EvalContext context = EvalContextBuilder.create()
-	.withCompletedVariable('userName', 'Signed in uest name')
+	.withCompletedValue('userName', 'Signed in uest name')
     .withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
     .build();
 
@@ -111,11 +111,11 @@ If function or value is provided by both `EvalContext` and is registered in `Eng
 
 ```java
 OpelEngine engine = OpelENgineBuilder
-	.withCompletedVariable('userName', 'anonymous')
+	.withCompletedValue('userName', 'anonymous')
 	.build();
 
 EvalContext context = EvalContextBuilder.create()
-	.withCompletedVariable('userName', 'Elvis Presley') //this value override value from engine
+	.withCompletedValue('userName', 'Elvis Presley') //this value override value from engine
     .build();
 
 String expression = "'Hello ' + userName";
