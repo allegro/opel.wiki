@@ -1,5 +1,3 @@
-# Documentation
-
 ## Contents
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
