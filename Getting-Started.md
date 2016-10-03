@@ -1,5 +1,3 @@
-# Getting started
-
 ## Adding Opel to a project
 
 To use `Opel`, just add this dependency to your project:
