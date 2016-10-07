@@ -4,9 +4,12 @@
 	- [Register functions in engine](#register-functions-in-engine)
 	- [Register values in engine](#register-values-in-engine)
 	- [Using eval context](#using-eval-context)
+- [Working with objects](#working-with-objects)
+    - [Method calls](#method-calls)
 - [Implicit type conversion](#implicit-type-conversion)
 	- [Introduction](#introduction)
 	- [Built in conversions](#built-in-conversions)
+	- [Adding method to classes](#adding-method-to-classes)
 	- [Dark side of implicitly](#dark-side-of-implicitly)
 	
 ## Custom functions and values
@@ -99,6 +102,33 @@ engine.eval(expression, context)
     .whenComplete((result, error) -> System.out.println(result)); // print 'Hello Elvis Presley'
 ```
 
+## Working with objects
+
+### Method calls
+
+On each object you can call its methods using dot notation e.g.
+
+```
+'Hello, World!'.length()
+```
+
+It is powerful feature but it may cause a security hole when someone obtain confidential information about our system
+writing expression beginning like
+
+```
+'anyObject'.getClass().getClassLoader()
+```
+
+To prevent such a situation you can implement `MethodExecutionFilter` interface and registered it in engine.
+`opel` support two implementation of this interface `ALLOW_ALL` and `DENY_ALL`. The first one is set by default.
+To set the `MethodExecutionFilter` just call `withMethodExecutionFilter` method when building the engine
+
+```
+OpelEngine engine = create()
+    .withMethodExecutionFilter(MethodExecutionFilters.DENY_ALL)
+    .build();
+```
+
 ## Implicit type conversion
 
 ### Introduction
@@ -128,7 +158,7 @@ but it introduces too much noise.
 To solve this problem `opel` is equipped with a mechanism of implicit type conversion. You can add your conversion using `OpelEngineBuilder`. For example to create conversion from `BigDecimal` to `String` just write:
 
 ```java
-OpelEngine engine = OpelENgineBuilder
+OpelEngine engine = OpelEngineBuilder
 	.withImplicitConversion(BigDecimal.class, String.class, num -> num.toPlainString())
 	.build();
 ```
@@ -146,6 +176,38 @@ Implicit conversions in `opel` are not syllogism, if conversion from `A` to `B` 
 ### Built in conversions
 
 `opel` primary number type is [BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) and any number literals are converted to `BigDecimal`. To achieve it `opel` registered converters to and from `BigDecimal` for types: `Long`, `Integer`, `Short`, `Byte`, `Double`, `Float`. That converters have global scope and they are used wherever BigDecimal conversion is required (e.g. when method argument is `int` type but `BigDecimal` was given).
+
+### Adding method to classes
+
+With implicit conversion it is easy to add new method to existing object. For example if we would like to add to old 
+`String` a method `palindrome` with check if string is a palindrome or not, we can create new class with this method
+and register implicit conversion from `String` to own class (You can find more about calling method in 
+[Method calls](#method-calls) section), e.g.
+
+```java
+public class MyString {
+    private final String origin;
+    
+    public MyString(String origin) {
+        this.origin = origin;
+    }
+
+    public boolean palindrome() {
+        //TODO
+    }
+}
+```
+
+```java
+OpelEngine engine = OpelEngineBuilder
+	.withImplicitConversion(String.class, MyString.class, str -> new MyString(str))
+	.build();
+
+String expression = "'put it up'.palindrome()";
+
+engine.eval(expression)
+    .whenComplete((result, error) -> System.out.println(result));
+```
 
 ### Dark side of implicitly
 

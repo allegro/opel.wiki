@@ -12,9 +12,9 @@ compile group: 'pl.allegro.tech', name: 'opel', version: '1.0.1'
 
 ```xml
 <dependency>
-<groupId>pl.allegro.tech</groupId>
-<artifactId>opel</artifactId>
-<version>1.0.1</version>
+    <groupId>pl.allegro.tech</groupId>
+    <artifactId>opel</artifactId>
+    <version>1.0.1</version>
 </dependency>
 ```
 
