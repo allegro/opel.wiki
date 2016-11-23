@@ -1,4 +1,7 @@
 ## Contents
+- [The Basics](#the-basics)
+    - [Maths in opel](maths-in-opel)
+    - [Strings](strings)
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
 	- [Register values and functions in engine](#register-values-and-functions-in-engine)
@@ -11,6 +14,59 @@
 	- [Adding method to classes](#adding-method-to-classes)
 	- [Dark side of implicitly](#dark-side-of-implicitly)
 	
+## The Basics
+
+### Maths in opel
+
+`opel` support basic operation like addition, subtraction, multiplication and division. Native type of number is
+[BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) so all java numeric primitives
+are converted to `BigDecimal`. Below are some examples of mathematical operations as `opel` expression :
+
+```
+2 + 2
+3 - 7
+6 * (3 + 2)
+5 / 2 + 1
+3.676 + 4.2
+```
+
+If expression contains division by zero then evaluation of it failed:
+
+```
+String expression = "15 / 0";
+
+engine.eval(expression)
+	.whenComplete((result, error) -> System.out.println(error)); //expression will be completed exceptionaly
+```
+
+Null in match expressions is treated as zero, ex:
+
+```
+null + 3 // result is 3
+5 * null // result is 0
+```
+
+### Strings
+
+A String literal is a sequence of characters: letters, numbers or symbols and are enclosed within single quotation marks. 
+For example
+
+```
+'Hello, World!'
+```
+
+Plus sign (`+`) can be used to add numbers as well as connect strings:
+
+```
+'Hello, ' + 'World'
+```
+
+Null in string concatenation expressions is treated as empty string:
+
+```
+'Hello' + null // result is Hello string
+```
+
 ## Custom functions and values
 
 Simple expressions like `2+2*2` are executed in the same thread in which `eval` was called.
