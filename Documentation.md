@@ -1,8 +1,7 @@
 ## Contents
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
-	- [Register functions in engine](#register-functions-in-engine)
-	- [Register values in engine](#register-values-in-engine)
+	- [Register values and functions in engine](#register-values-and-functions-in-engine)
 	- [Using eval context](#using-eval-context)
 - [Working with objects](#working-with-objects)
     - [Method calls](#method-calls)
@@ -33,29 +32,10 @@ public class ExampleTemperatureFunction implements OpelAsyncFunction<BigDecimal>
 }
 ```
 
-### Register functions in engine
+### Register values and functions in engine
 
-When you build `OpelEngine` by `OpelEngineBuilder` you can simply add functions to it (how to implement your own 
-functions is explained in [Building custom function](#building-custom-function) section):
-
-```java
-OpelEngine engine = OpelEngineBuilder.create()
-	.withFunction("myFunctionName", new ExampleTemperatureFunction())
-	.build()
-```
-
-Then myFunctionName is available in engine and can be call:
-
-```java
-String expression = "myFunctionName('arg1', 'arg2') * 100";
-engine.eval(expression)
-	.whenComplete((result, error) -> System.out.println(result));
-```
-
-### Register values in engine
-
-In the same way as functions you can register values using `OpelEngineBuilder`. You can add the completed values 
-as well as `CompletableFuture`:
+When you build `OpelEngine` by `OpelEngineBuilder` you can simply add value to it. You can add the 
+completed values as well as `CompletableFuture`:
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
@@ -65,6 +45,24 @@ OpelEngine engine = OpelEngineBuilder.create()
 
 String expression = "a*a + b";
 
+engine.eval(expression)
+	.whenComplete((result, error) -> System.out.println(result));
+```
+
+In the same way as values you can register functions. If registered value is of type `OpelAsyncFunction` you can
+use it as a function (how to implement your own functions is explained in 
+[Building custom function](#building-custom-function) section):
+
+```java
+OpelEngine engine = OpelEngineBuilder.create()
+	.withValue("myFunctionName", new ExampleTemperatureFunction())
+	.build()
+```
+
+Then myFunctionName is available in engine and can be call:
+
+```java
+String expression = "myFunctionName('arg1', 'arg2') * 100";
 engine.eval(expression)
 	.whenComplete((result, error) -> System.out.println(result));
 ```
