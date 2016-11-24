@@ -2,6 +2,8 @@
 - [The Basics](#the-basics)
     - [Maths in opel](maths-in-opel)
     - [Strings](strings)
+    - [Value declaration](value-declaration)
+    - [Conditions](condition)
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
 	- [Register values and functions in engine](#register-values-and-functions-in-engine)
@@ -65,6 +67,33 @@ Null in string concatenation expressions is treated as empty string:
 
 ```
 'Hello' + null // result is Hello string
+```
+
+### Value declaration
+
+To declare a value you use `val` key world. Each value declaration mast ends with semicolon
+
+```
+val a = 3+4;
+val b = a-2;
+a*b
+```
+
+Value is immutable and you can not assign other value to declared value.
+
+### Condition
+
+If we need to make a simple decision you can use `if else` expression (not statements). In opel `if` expression return value
+
+```
+if (3 > 2) 'passed' else 'failed' //return "passed" string
+```
+
+If expression may by assigned to `val` or use everywhere where you can use a regular values.
+
+```
+val x = if (3 > 2) 'passed' else 'failed';
+x + '!' //return "passed!" string
 ```
 
 ## Custom functions and values
