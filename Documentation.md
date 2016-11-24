@@ -10,6 +10,9 @@
 	- [Using eval context](#using-eval-context)
 - [Working with objects](#working-with-objects)
     - [Method calls](#method-calls)
+    - [Lists](#lists)
+    - [Maps](#maps)
+    - [Functions](#functions)
 - [Implicit type conversion](#implicit-type-conversion)
 	- [Introduction](#introduction)
 	- [Built in conversions](#built-in-conversions)
@@ -216,6 +219,123 @@ To set the `MethodExecutionFilter` just call `withMethodExecutionFilter` method 
 OpelEngine engine = create()
     .withMethodExecutionFilter(MethodExecutionFilters.DENY_ALL)
     .build();
+```
+
+### Lists
+
+To instantiate a list use json like notation
+
+```
+val aList = ['a', 'b', 'c'];
+```
+
+You can access list element by it index
+
+```
+val aList = ['a', 'b', 'c'];
+aList[1] // return b string
+```
+
+or using list method [Method calls](#method-calls)
+
+```
+val aList = ['a', 'b', 'c'];
+aList.get(1) // return b string
+```
+
+### Maps
+
+Similar to list you can instantiate maps with json notation
+
+```
+val aMap = {'a': 1, 'b': 2, 'c': 3};
+```
+
+You can access map element by it key with dot notation
+
+```
+val aMap = {'a': 1, 'b': 2, 'c': 3};
+aList.a // return 1
+```
+
+or by brackets notation
+
+```
+val aMap = {'a': 1, 'b': 2, 'c': 3};
+aList['a'] // return 1
+```
+
+or using list method [Method calls](#method-calls)
+
+```
+val aMap = {'a': 1, 'b': 2, 'c': 3};
+aList.get('a') // return 1
+```
+
+### Functions
+
+In opel you can instantiation function using syntax:
+
+- arguments names in round brackets
+- arrow `->`
+- function body
+
+For example
+
+```
+() -> 'Hello, World!'
+```
+
+```
+(x) -> -x
+```
+
+```
+(x, y) -> x*x + y*y
+```
+
+There is no limit for number of arguments.
+
+For one argument function round brackets are optional so you can write
+
+```
+x -> -x
+```
+
+If you would like to declare the value in the function body you can enclosed function body in braces (`{}`)
+
+```
+(x, y) -> {
+    val a = x*x;
+    val b = y*y;
+    a+b
+}
+```
+
+Instantiated function may be use like other expressions. You can for example assigned it to value
+
+```
+val fun = x -> x*x;
+```
+
+To call function put arguments between parentheses
+
+```
+(x, y) -> {x*x + y*y}(1, 2) //return 5
+```
+
+```
+val fun = x -> x*x;
+fun(2) //return 4
+```
+
+`opel` expression may return function. In this case it is return to client as `OpelAsyncFunction` interface
+
+```java
+String expression = "(x, y) -> x*x + y*y";
+
+engine.eval(expression, context)
+    .whenComplete((result, error) -> System.out.println(result.apply(Arrays.asList(2, 3)))); // print 13
 ```
 
 ## Implicit type conversion
