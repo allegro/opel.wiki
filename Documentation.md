@@ -1,9 +1,11 @@
 ## Contents
 - [The Basics](#the-basics)
-    - [Maths in opel](maths-in-opel)
-    - [Strings](strings)
-    - [Value declaration](value-declaration)
-    - [Conditions](condition)
+    - [Maths in opel](#maths-in-opel)
+    - [Strings](#strings)
+    - [Value comparison](#value-comparison)
+    - [Logical operators](#logical-operators)
+    - [Value declaration](#value-declaration)
+    - [Conditions](#condition)
 - [Custom functions and values](#custom-functions-and-values)
 	- [Building custom function](#building-custom-function)
 	- [Register values and functions in engine](#register-values-and-functions-in-engine)
@@ -70,6 +72,46 @@ Null in string concatenation expressions is treated as empty string:
 
 ```
 'Hello' + null // result is Hello string
+```
+
+### Value comparison
+
+To check the equality of two objects uss the double equals sign
+
+```
+'abc' == 'cba' //return false
+```
+
+To calculate equality `opel` use [equals](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#equals-java.lang.Object-) method.
+
+If you would like to check relation between to objects there are for operators
+
+- grater then `>`
+- grater or equals `>=`
+- lower then `<`
+- lower or equals `<=`
+
+For example
+
+```
+'abc' > 'cba' //return false
+5 >= 5 //return true
+x < y //return true
+12 <= 2 //return false
+```
+
+To calculate relation `opel` use [Comparable](https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html) interface.
+
+### Logical operators
+
+There are two logical operators: `and` and `or`
+
+```
+true and false
+```
+
+```
+2>4 or 3==4
 ```
 
 ### Value declaration
