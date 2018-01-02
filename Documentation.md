@@ -316,7 +316,7 @@ aList.get('a') // return 1
 
 ### Functions
 
-In opel you can instantiation function using syntax:
+In opel you can instantiate function using syntax:
 
 - arguments names in round brackets
 - arrow `->`
@@ -344,7 +344,7 @@ For one argument function round brackets are optional so you can write
 x -> -x
 ```
 
-If you would like to declare the value in the function body you can enclosed function body in braces (`{}`)
+If you would like to declare the value in the function body you can enclose function body in braces (`{}`)
 
 ```
 (x, y) -> {
@@ -354,7 +354,7 @@ If you would like to declare the value in the function body you can enclosed fun
 }
 ```
 
-Instantiated function may be use like other expressions. You can for example assigned it to value
+Instantiated function may be used like other expressions. You can for example assign it to value
 
 ```
 val fun = x -> x*x;
@@ -371,7 +371,7 @@ val fun = x -> x*x;
 fun(2) //return 4
 ```
 
-`opel` expression may return function. In this case it is return to client as `OpelAsyncFunction` interface
+`opel` expression may return function. In this case it is returned to client as `OpelAsyncFunction` interface
 
 ```java
 String expression = "(x, y) -> x*x + y*y";
