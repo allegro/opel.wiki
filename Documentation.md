@@ -185,7 +185,7 @@ use it as a function (how to implement your own functions is explained in
 
 ```java
 OpelEngine engine = OpelEngineBuilder.create()
-	.withValue("myFunctionName", new ExampleTemperatureFunction())
+	.withFunction("myFunctionName", new ExampleTemperatureFunction())
 	.build()
 ```
 
@@ -205,35 +205,35 @@ returns information about signed in user depending on HTTP request. In `opel` th
 build it using `EvalContextBuilder` - it is similar to register function and values in engine:
 
 ```java
-OpelEngine engine = OpelENgineBuilder.build();
+OpelEngine engine = OpelEngineBuilder.create().build();
 
 EvalContext context = EvalContextBuilder.create()
-	.withCompletedValue('userName', 'Signed in uest name')
-    .withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
-    .build();
+	.withCompletedValue('userName', 'Signed in user name')
+	.withFunction('userInfo', new UserInfoFunction()) // do not forget to create custom function UserInfoFunction
+	.build();
 
 String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
-    .whenComplete((result, error) -> System.out.println(result));
+	.whenComplete((result, error) -> System.out.println(result));
 ```
 
 If function or value is provided by both `EvalContext` and is registered in `Engine`, value from context override engine 
 value - context has higher priority:
 
 ```java
-OpelEngine engine = OpelENgineBuilder
+OpelEngine engine = OpelEngineBuilder.create()
 	.withCompletedValue('userName', 'anonymous')
 	.build();
 
 EvalContext context = EvalContextBuilder.create()
 	.withCompletedValue('userName', 'Elvis Presley') //this value override value from engine
-    .build();
+	.build();
 
 String expression = "'Hello ' + userName";
 
 engine.eval(expression, context)
-    .whenComplete((result, error) -> System.out.println(result)); // print 'Hello Elvis Presley'
+	.whenComplete((result, error) -> System.out.println(result)); // print 'Hello Elvis Presley'
 ```
 
 ## Working with objects
@@ -253,14 +253,14 @@ writing expression beginning like
 'anyObject'.getClass().getClassLoader()
 ```
 
-To prevent such a situation you can implement `MethodExecutionFilter` interface and registered it in engine.
+To prevent such a situation you can implement `MethodExecutionFilter` interface and register it in engine.
 `opel` support two implementation of this interface `ALLOW_ALL` and `DENY_ALL`. The first one is set by default.
 To set the `MethodExecutionFilter` just call `withMethodExecutionFilter` method when building the engine
 
 ```
-OpelEngine engine = create()
-    .withMethodExecutionFilter(MethodExecutionFilters.DENY_ALL)
-    .build();
+OpelEngine engine = OpelEngineBuilder.create()
+	.withMethodExecutionFilter(MethodExecutionFilters.DENY_ALL)
+	.build();
 ```
 
 ### Lists
@@ -376,8 +376,8 @@ fun(2) //return 4
 ```java
 String expression = "(x, y) -> x*x + y*y";
 
-engine.eval(expression, context)
-    .whenComplete((result, error) -> System.out.println(result.apply(Arrays.asList(2, 3)))); // print 13
+engine.eval(expression)
+	.whenComplete((result, error) -> System.out.println(result.apply(Arrays.asList(2, 3)))); // print 13
 ```
 
 ## Implicit type conversion
@@ -397,8 +397,8 @@ or a little more complicated
 'number of items: ' + items.size()
 ```
 
-where items is custom value with method `size()` returns numeric type. With the default engine configuration these 
-expression failed.
+where items is a custom value with method `size()` returning numeric type. With the default engine configuration these 
+expression fails.
 
 To fix it you can register custom function and call it explicitly in expression:
 
@@ -412,7 +412,7 @@ To solve this problem `opel` is equipped with a mechanism of implicit type conve
 using `OpelEngineBuilder`. For example to create conversion from `BigDecimal` to `String` just write:
 
 ```java
-OpelEngine engine = OpelEngineBuilder
+OpelEngine engine = OpelEngineBuilder.create()
 	.withImplicitConversion(BigDecimal.class, String.class, num -> num.toPlainString())
 	.build();
 ```
@@ -422,7 +422,7 @@ Then you can add numbers and strings:
 ```java
 String expression = "2 + '2'";
 engine.eval(expression)
-    .whenComplete((result, error) -> System.out.println(result)); // print "22"
+	.whenComplete((result, error) -> System.out.println(result)); // print "22"
 ```
 
 Implicit conversions in `opel` are not syllogism, if conversion from `A` to `B` exist and from `B` to `C`, this 
@@ -457,14 +457,14 @@ public class MyString {
 ```
 
 ```java
-OpelEngine engine = OpelEngineBuilder
+OpelEngine engine = OpelEngineBuilder.create()
 	.withImplicitConversion(String.class, MyString.class, str -> new MyString(str))
 	.build();
 
 String expression = "'put it up'.palindrome()";
 
 engine.eval(expression)
-    .whenComplete((result, error) -> System.out.println(result));
+	.whenComplete((result, error) -> System.out.println(result));
 ```
 
 ### Dark side of implicitly
