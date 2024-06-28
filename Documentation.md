@@ -74,6 +74,20 @@ Null in string concatenation expressions is treated as empty string:
 'Hello' + null // result is Hello string
 ```
 
+Opel allows you to escape strings using `\` character.
+
+```
+'Hello, \'World\'!' // Hello, World!
+```
+
+Opel does not support any special characters starting with `\`,
+so e.g. `\t`, `\n` will be converted to `t` and `n` in runtime. 
+
+```
+'He\llo \n, World!' // Hello n, World!
+```
+
+
 ### Value comparison
 
 To check the equality of two objects uss the double equals sign
