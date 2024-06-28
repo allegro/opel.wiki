@@ -77,7 +77,7 @@ Null in string concatenation expressions is treated as empty string:
 Opel allows you to escape strings using `\` character.
 
 ```
-'Hello, \'World\'!' // Hello, World!
+'Hello, \'World\'!' // Hello, 'World'!
 ```
 
 Opel does not support any special characters starting with `\`,
