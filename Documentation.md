@@ -55,11 +55,11 @@ null + 3 // result is 3
 
 ### Strings
 
-A String literal is a sequence of characters: letters, numbers or symbols and are enclosed within single quotation marks. 
+A String literal is a sequence of characters: letters, numbers or symbols and are enclosed within single or double quotation marks. 
 For example
 
 ```
-'Hello, World!'
+"Hello, World!"
 ```
 
 Plus sign (`+`) can be used to add numbers as well as connect strings:
@@ -71,7 +71,7 @@ Plus sign (`+`) can be used to add numbers as well as connect strings:
 Null in string concatenation expressions is treated as empty string:
 
 ```
-'Hello' + null // result is Hello string
+"Hello" + null // result is Hello string
 ```
 
 Opel allows you to escape strings using `\` character.
